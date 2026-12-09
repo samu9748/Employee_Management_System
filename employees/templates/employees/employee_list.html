@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            color: #243b55;
+        }
+
+        .add-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: #243b55;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .filter-box {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #243b55;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .reset-btn {
+            color: #243b55;
+            margin-left: 10px;
+        }
+
+        .count {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #243b55;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Employee Management System</h1>
+
+    <a class="add-btn" href="{% url 'add_employee' %}">
+        Add New Employee
+    </a>
+
+    <div class="filter-box">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search by name or Employee ID"
+                value="{{ search_query }}"
+            >
+
+            <select name="department">
+                <option value="">All Departments</option>
+
+                {% for value, label in departments %}
+                    <option value="{{ value }}"
+                        {% if department_filter == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Search / Filter</button>
+
+            <a class="reset-btn" href="{% url 'employee_list' %}">
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+
+    <p class="count">
+        Total Employees: {{ total_employees }}
+    </p>
+
+    <table>
+
+        <tr>
+            <th>Employee ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Salary</th>
+            <th>Action</th>
+        </tr>
+
+        {% for employee in employees %}
+
+        <tr>
+            <td>{{ employee.employee_id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.phone }}</td>
+            <td>{{ employee.get_department_display }}</td>
+            <td>{{ employee.designation }}</td>
+            <td>{{ employee.salary }}</td>
+            <td>
+    <a href="{% url 'edit_employee' employee.id %}">
+        Edit
+    </a>
+
+    <a href="{% url 'delete_employee' employee.id %}"
+    style="background: #e8e8e8;">
+        Delete
+    </a>
+</td>
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="8">No employees found.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>

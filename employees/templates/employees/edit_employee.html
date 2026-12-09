@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            max-width: 600px;
+            margin: auto;
+            border-radius: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #243b55;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .errorlist {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Employee</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Update Employee</button>
+    </form>
+
+    <p>
+        <a href="{% url 'employee_list' %}">
+            Back to Employee List
+        </a>
+    </p>
+
+</div>
+
+<script>
+const designationData = {
+    "IT": ["Python Developer", "Django Developer", "Backend Developer", "Frontend Developer", "Full Stack Developer", "Software Engineer"],
+    "HR": ["HR Executive", "HR Manager", "Recruiter"],
+    "Finance": ["Accountant", "Finance Manager", "Auditor"],
+    "Marketing": ["Marketing Executive", "SEO Specialist", "Marketing Manager"],
+    "Sales": ["Sales Executive", "Sales Manager"],
+    "Operations": ["Operations Executive", "Operations Manager"]
+};
+
+const salaryData = {
+    "IT": {
+        "Python Developer": 400000,
+        "Django Developer": 450000,
+        "Backend Developer": 420000,
+        "Frontend Developer": 380000,
+        "Full Stack Developer": 500000,
+        "Software Engineer": 480000
+    },
+    "HR": {
+        "HR Executive": 300000,
+        "HR Manager": 600000,
+        "Recruiter": 350000
+    },
+    "Finance": {
+        "Accountant": 360000,
+        "Finance Manager": 700000,
+        "Auditor": 450000
+    },
+    "Marketing": {
+        "Marketing Executive": 320000,
+        "SEO Specialist": 400000,
+        "Marketing Manager": 650000
+    },
+    "Sales": {
+        "Sales Executive": 300000,
+        "Sales Manager": 600000
+    },
+    "Operations": {
+        "Operations Executive": 320000,
+        "Operations Manager": 550000
+    }
+};
+
+const department = document.getElementById("id_department");
+const designation = document.getElementById("id_designation");
+const salary = document.getElementById("id_salary");
+
+const initialDesignation = "{{ form.designation.value|default:''|escapejs }}";
+
+function updateSalary() {
+    const dept = department.value;
+    const job = designation.value;
+
+    if (salaryData[dept] && salaryData[dept][job]) {
+        salary.value = salaryData[dept][job];
+    }
+}
+
+function updateDesignations(preserveSelection = false) {
+    const dept = department.value;
+    const previousJob = preserveSelection
+        ? initialDesignation
+        : "";
+
+    const jobs = designationData[dept] || [];
+
+    designation.innerHTML =
+        '<option value="">Select Designation</option>';
+
+    jobs.forEach(function(job) {
+        const option = document.createElement("option");
+        option.value = job;
+        option.textContent = job;
+        designation.appendChild(option);
+    });
+
+    if (jobs.includes(previousJob)) {
+        designation.value = previousJob;
+    }
+
+    updateSalary();
+}
+
+department.addEventListener("change", function() {
+    updateDesignations(false);
+});
+
+designation.addEventListener("change", updateSalary);
+
+// Preserve existing employee designation when opening the edit page.
+updateDesignations(true);
+</script>
+
+</body>
+</html>
