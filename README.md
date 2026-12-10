@@ -27,9 +27,11 @@ Employee_Management_System/
 
 ## Screenshots
 - Employee Home Page:
+  
 <img width="1917" height="952" alt="image" src="https://github.com/user-attachments/assets/6941d9a8-c122-4f7d-ac50-2bc29cc46866" />
 
 
 - Admin Home Page:
-  <img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/8301e085-43df-48d3-bc1c-b247a7ac302a" />
+  
+<img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/8301e085-43df-48d3-bc1c-b247a7ac302a" />
 
