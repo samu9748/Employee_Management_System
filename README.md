@@ -1,2 +1,24 @@
 # Employee_Management_System
 A Django-based Employee Management System with features to add, view, search, filter, edit, and delete employee records. Built using Python, Django, HTML, CSS, and SQLite.
+
+## Features
+
+- Add Employees: Create new employee records with validation.
+- View & Browse: List employee records and inspect individual employee details.
+- Search & Filter: Look up employees by relevant attributes and narrow down records.
+- Edit & Delete: Update existing employee details or remove outdated records.
+
+## Tech Stack
+
+- Backend: Python, Django
+- Frontend: HTML, CSS
+- Database: SQLite
+
+## Project Structure
+
+```text
+Employee_Management_System/
+├── employee_management/   # Django project settings and root URL configuration
+├── employees/             # Employee app (models, views, forms, templates, URLs)
+├── manage.py              # Django management CLI utility
+└── README.md
