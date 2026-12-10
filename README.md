@@ -16,9 +16,16 @@ A Django-based Employee Management System with features to add, view, search, fi
 
 ## Project Structure
 
-```text
+text
 Employee_Management_System/
 ├── employee_management/   # Django project settings and root URL configuration
 ├── employees/             # Employee app (models, views, forms, templates, URLs)
 ├── manage.py              # Django management CLI utility
 └── README.md
+
+
+## Screenshots
+- Employee Home Page:
+
+
+- Admin Home Page:
