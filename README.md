@@ -31,3 +31,5 @@ Employee_Management_System/
 
 
 - Admin Home Page:
+  <img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/8301e085-43df-48d3-bc1c-b247a7ac302a" />
+
