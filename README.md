@@ -35,6 +35,7 @@ Employee_Management_System/
   
 <img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/8301e085-43df-48d3-bc1c-b247a7ac302a" />
 
-<img width="1917" height="967" alt="image" src="https://github.com/user-attachments/assets/21ac5530-22ad-4bd9-9184-a26b6fd75b0d" />
+<img width="1910" height="947" alt="image" src="https://github.com/user-attachments/assets/5b73ca77-0364-4c92-849b-ee571be48258" />
+
 
 
